@@ -416,8 +416,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    period: "Juli 2025 - Desember 2025 (6 Bulan)",
-    periodEn: "February 2024 - July 2024 (6 Months)",
+    period: "Juli 2025 - Desember 2025",
+    periodEn: "February 2024 - July 2024",
     role: "Frontend Developer & API Testing Intern",
     roleEn: "Frontend Developer & API Testing Intern",
     organization: "CV. Indokoding Sukses Makmur",
@@ -443,10 +443,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     ]
   },
   {
-    period: "Desember 2019 - Juni 2020 (7 Bulan)",
-    periodEn: "December 2019 - June 2020 (7 Months)",
-    role: "Front Desk & Operasional Layanan",
-    roleEn: "Front Desk & Service Operations",
+    period: "Januari 2021 - Maret 2021",
+    periodEn: "January 2021 - March 2021",
+    role: "Recepsionis",
+    roleEn: "Receptionist",
     organization: "Vinotel Cirebon",
     location: "Cirebon, Jawa Barat",
     locationEn: "Cirebon, West Java",

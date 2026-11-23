@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Project } from '@/data/portfolioData';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -11,22 +12,28 @@ interface ProjectModalProps {
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { language, t } = useLanguage();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     if (project) {
+      const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
+      };
     }
-    return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
   }, [project, onClose]);
 
-  if (!project) return null;
+  if (!project || !mounted) return null;
 
   const title = language === 'en' && project.titleEn ? project.titleEn : project.title;
   const badge = language === 'en' && project.badgeEn ? project.badgeEn : project.badge;
@@ -36,7 +43,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const keyFeatures = language === 'en' && project.keyFeaturesEn ? project.keyFeaturesEn : project.keyFeatures;
   const qaVerification = language === 'en' && project.qaVerificationEn ? project.qaVerificationEn : project.qaVerification;
 
-  return (
+  const modalContent = (
     <div className="modal-backdrop" onClick={onClose} id="project-detail-modal">
       <div 
         className="modal-content glass-card" 
@@ -45,7 +52,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         aria-modal="true"
         aria-labelledby="modal-project-title"
       >
-        {/* Header */}
+        {/* Header - Fixed at Top */}
         <div className="modal-header">
           <div className="modal-badges">
             <span className="badge-category">{project.category}</span>
@@ -65,106 +72,109 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </button>
         </div>
 
-        {/* Visual Mockup Banner */}
-        {project.image && (
-          <div className="modal-visual-banner">
-            <img 
-              src={project.image} 
-              alt={title} 
-              className="modal-banner-img"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                if (target.src.endsWith('.jpg')) {
-                  target.src = target.src.replace('.jpg', '.svg');
-                }
-              }}
-            />
-          </div>
-        )}
+        {/* Scrollable Area */}
+        <div className="modal-scroll-area">
+          {/* Visual Mockup Banner */}
+          {project.image && (
+            <div className="modal-visual-banner">
+              <img 
+                src={project.image} 
+                alt={title} 
+                className="modal-banner-img"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  if (target.src.endsWith('.jpg')) {
+                    target.src = target.src.replace('.jpg', '.svg');
+                  }
+                }}
+              />
+            </div>
+          )}
 
-        {/* Body */}
-        <div className="modal-body">
-          <h2 id="modal-project-title" className="modal-title">
-            {title}
-          </h2>
-          <p className="modal-tagline">{tagline}</p>
+          {/* Body */}
+          <div className="modal-body">
+            <h2 id="modal-project-title" className="modal-title">
+              {title}
+            </h2>
+            <p className="modal-tagline">{tagline}</p>
 
-          {/* QA Verification Box */}
-          <div className="modal-qa-box">
-            <h4>
-              <span className="qa-badge-icon">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </span>
-              {t('Verifikasi & Cakupan Pengujian (SQA)', 'QA Verification & Test Scope (SQA)')}
-            </h4>
-            <div className="qa-checklist">
-              {qaVerification.map((qaItem, idx) => (
-                <div key={idx} className="qa-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="qa-bullet-svg">
+            {/* QA Verification Box */}
+            <div className="modal-qa-box">
+              <h4>
+                <span className="qa-badge-icon">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
-                  <span>{qaItem}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Problem & Solution Grid */}
-          <div className="problem-solution-grid">
-            <div className="ps-card ps-problem">
-              <div className="ps-tag">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="8" x2="12" y2="12"></line>
-                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
-                <span>{t('Masalah & Kebutuhan', 'Problem & Requirements')}</span>
-              </div>
-              <p>{problem}</p>
-            </div>
-            <div className="ps-card ps-solution">
-              <div className="ps-tag">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 11l3 3L22 4"></path>
-                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-                </svg>
-                <span>{t('Solusi & Implementasi', 'Solution & Architecture')}</span>
-              </div>
-              <p>{solution}</p>
-            </div>
-          </div>
-
-          {/* Key Features */}
-          <div className="modal-section">
-            <h3>{t('Fitur Utama', 'Key Features')}</h3>
-            <ul className="features-list">
-              {keyFeatures.map((feat, idx) => (
-                <li key={idx}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-taupe)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Tech Stack */}
-          <div className="modal-section">
-            <h3>{t('Teknologi & Tools', 'Technologies & Tools')}</h3>
-            <div className="tech-pills-row">
-              {project.techStack.map((tech) => (
-                <span key={tech} className="tech-pill">
-                  {tech}
                 </span>
-              ))}
+                {t('Verifikasi & Cakupan Pengujian (SQA)', 'QA Verification & Test Scope (SQA)')}
+              </h4>
+              <div className="qa-checklist">
+                {qaVerification.map((qaItem, idx) => (
+                  <div key={idx} className="qa-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="qa-bullet-svg">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>{qaItem}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Problem & Solution Grid */}
+            <div className="problem-solution-grid">
+              <div className="ps-card ps-problem">
+                <div className="ps-tag">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span>{t('Masalah & Kebutuhan', 'Problem & Requirements')}</span>
+                </div>
+                <p>{problem}</p>
+              </div>
+              <div className="ps-card ps-solution">
+                <div className="ps-tag">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  <span>{t('Solusi & Implementasi', 'Solution & Architecture')}</span>
+                </div>
+                <p>{solution}</p>
+              </div>
+            </div>
+
+            {/* Key Features */}
+            <div className="modal-section">
+              <h3>{t('Fitur Utama', 'Key Features')}</h3>
+              <ul className="features-list">
+                {keyFeatures.map((feat, idx) => (
+                  <li key={idx}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-taupe)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Tech Stack */}
+            <div className="modal-section">
+              <h3>{t('Teknologi & Tools', 'Technologies & Tools')}</h3>
+              <div className="tech-pills-row">
+                {project.techStack.map((tech) => (
+                  <span key={tech} className="tech-pill">
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Modal Footer */}
+        {/* Modal Footer - Fixed at Bottom */}
         <div className="modal-footer">
           <button 
             type="button" 
@@ -190,15 +200,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           left: 0;
           right: 0;
           bottom: 0;
-          background: rgba(28, 25, 22, 0.55);
-          backdrop-filter: blur(6px);
-          -webkit-backdrop-filter: blur(6px);
-          z-index: 2000;
+          width: 100vw;
+          height: 100vh;
+          height: 100dvh;
+          background: rgba(28, 25, 22, 0.65);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          z-index: 9999;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 1.5rem;
+          padding: 1.25rem;
+          overflow: hidden;
           animation: fadeIn 0.2s ease-out;
+          overscroll-behavior: contain;
         }
 
         @keyframes fadeIn {
@@ -209,15 +224,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         .modal-content {
           background: #ffffff;
           border-radius: var(--radius-lg);
-          max-width: 720px;
+          max-width: 740px;
           width: 100%;
-          max-height: 90vh;
-          overflow-y: auto;
+          max-height: calc(100vh - 2.5rem);
+          max-height: calc(100dvh - 2.5rem);
           display: flex;
           flex-direction: column;
-          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(138, 110, 84, 0.15);
           border: 1px solid var(--border-subtle);
           animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          overflow: hidden;
+          position: relative;
         }
 
         @keyframes slideUp {
@@ -229,8 +246,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 1.25rem 1.5rem;
+          padding: 1.15rem 1.5rem;
           border-bottom: 1px solid var(--border-subtle);
+          background: #ffffff;
+          flex-shrink: 0;
+          z-index: 2;
         }
 
         .modal-badges {
@@ -274,6 +294,30 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           color: var(--text-primary);
         }
 
+        .modal-scroll-area {
+          flex: 1;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-scroll-area::-webkit-scrollbar {
+          width: 6px;
+        }
+
+        .modal-scroll-area::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        .modal-scroll-area::-webkit-scrollbar-thumb {
+          background: #dcd4c7;
+          border-radius: 4px;
+        }
+
+        .modal-scroll-area::-webkit-scrollbar-thumb:hover {
+          background: #c7bcac;
+        }
+
         .modal-visual-banner {
           width: 100%;
           height: 220px;
@@ -289,7 +333,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         }
 
         .modal-body {
-          padding: 1.75rem 1.75rem 1.5rem;
+          padding: 1.5rem 1.75rem;
           display: flex;
           flex-direction: column;
           gap: 1.25rem;
@@ -431,25 +475,51 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         }
 
         .modal-footer {
-          padding: 1rem 1.75rem;
+          padding: 1rem 1.5rem;
           border-top: 1px solid var(--border-subtle);
           display: flex;
           align-items: center;
           justify-content: flex-end;
           gap: 0.75rem;
           background: #faf8f5;
+          flex-shrink: 0;
+          z-index: 2;
         }
 
         @media (max-width: 640px) {
+          .modal-backdrop {
+            padding: 0.75rem;
+          }
+
+          .modal-content {
+            max-height: calc(100dvh - 1.5rem);
+            border-radius: var(--radius-md);
+          }
+
+          .modal-header {
+            padding: 0.9rem 1.15rem;
+          }
+
+          .modal-visual-banner {
+            height: 180px;
+          }
+
+          .modal-body {
+            padding: 1.25rem 1.15rem;
+            gap: 1rem;
+          }
+
           .problem-solution-grid {
             grid-template-columns: 1fr;
           }
 
-          .modal-content {
-            max-height: 95vh;
+          .modal-footer {
+            padding: 0.85rem 1.15rem;
           }
         }
       `}</style>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 }
