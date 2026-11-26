@@ -165,55 +165,6 @@ export default function Skills() {
             );
           })}
         </div>
-
-        {/* Workflow Methodology Bar */}
-        <div className="workflow-card glass-card">
-          <div className="workflow-title-row">
-            <div className="wf-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-              </svg>
-            </div>
-            <h4>{t('Siklus Alur Pengujian & Penjaminan Mutu (SQA)', 'SQA Testing & Quality Assurance Cycle')}</h4>
-          </div>
-          
-          <div className="workflow-steps">
-            <div className="step-item">
-              <span className="step-badge">1</span>
-              <span>{t('Analisis Kebutuhan', 'Requirement Analysis')}</span>
-            </div>
-            <div className="step-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
-            <div className="step-item">
-              <span className="step-badge">2</span>
-              <span>{t('Eksekusi Postman / UI', 'Postman / UI Execution')}</span>
-            </div>
-            <div className="step-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
-            <div className="step-item">
-              <span className="step-badge">3</span>
-              <span>{t('Dokumentasi Bug', 'Defect Logging')}</span>
-            </div>
-            <div className="step-arrow">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </div>
-            <div className="step-item">
-              <span className="step-badge">4</span>
-              <span>{t('Verifikasi Perbaikan', 'Fix Verification')}</span>
-            </div>
-          </div>
-        </div>
       </div>
 
       <style jsx>{`
@@ -249,7 +200,6 @@ export default function Skills() {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 1.25rem;
-          margin-bottom: 2rem;
           width: 100%;
         }
 
@@ -349,90 +299,9 @@ export default function Skills() {
           padding-left: 1.85rem;
         }
 
-        /* Methodology Bar */
-        .workflow-card {
-          padding: 1.35rem 1.65rem;
-          background: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.9);
-          border-radius: var(--radius-lg);
-          box-shadow: 0 8px 28px rgba(35, 24, 14, 0.16);
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 1.25rem;
-          transition: transform 0.28s ease, box-shadow 0.28s ease;
-        }
-
-        .workflow-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 14px 34px rgba(35, 24, 14, 0.22);
-        }
-
-        .workflow-title-row {
-          display: flex;
-          align-items: center;
-          gap: 0.65rem;
-        }
-
-        .wf-icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 32px;
-          height: 32px;
-          border-radius: 8px;
-          background: var(--accent-taupe-soft);
-          color: var(--accent-taupe-dark);
-        }
-
-        .workflow-title-row h4 {
-          font-size: 0.92rem;
-          color: var(--text-primary);
-          margin: 0;
-        }
-
-        .workflow-steps {
-          display: flex;
-          align-items: center;
-          gap: 0.65rem;
-          flex-wrap: wrap;
-        }
-
-        .step-item {
-          display: flex;
-          align-items: center;
-          gap: 0.4rem;
-          font-size: 0.78rem;
-          font-weight: 500;
-          color: var(--text-secondary);
-        }
-
-        .step-badge {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 20px;
-          height: 20px;
-          border-radius: 50%;
-          background: var(--accent-taupe);
-          color: #ffffff;
-          font-size: 0.7rem;
-          font-weight: 700;
-        }
-
-        .step-arrow {
-          color: var(--accent-taupe);
-        }
-
         @media (max-width: 960px) {
           .skills-grid {
             grid-template-columns: 1fr;
-          }
-
-          .workflow-card {
-            flex-direction: column;
-            align-items: flex-start;
           }
         }
       `}</style>
