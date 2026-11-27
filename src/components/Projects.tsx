@@ -60,7 +60,6 @@ export default function Projects() {
           {filteredProjects.map((project) => {
             const title = language === 'en' && project.titleEn ? project.titleEn : project.title;
             const tagline = language === 'en' && project.taglineEn ? project.taglineEn : project.tagline;
-            const contributionSnippet = language === 'en' && project.contributionsEn ? project.contributionsEn[0] : project.contributions[0];
 
             return (
               <div
@@ -96,17 +95,6 @@ export default function Projects() {
                 {/* Title & Tagline */}
                 <h3 className="project-title">{title}</h3>
                 <p className="project-tagline">{tagline}</p>
-
-                {/* Contribution Strip */}
-                <div className="qa-highlight-strip">
-                  <div className="qa-strip-header">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                    <strong>{t('Peran & Kontribusi:', 'Role & Contribution:')}</strong>
-                  </div>
-                  <p className="qa-strip-desc">{contributionSnippet}</p>
-                </div>
 
                 {/* Tech Stack Chips */}
                 <div className="card-tech-chips">
@@ -257,31 +245,7 @@ export default function Projects() {
           font-size: 0.86rem;
           color: var(--text-secondary);
           line-height: 1.5;
-          margin-bottom: 0.85rem;
-        }
-
-        .qa-highlight-strip {
-          background: var(--bg-secondary);
-          border-left: 3px solid var(--accent-taupe);
-          padding: 0.6rem 0.75rem;
-          border-radius: 4px;
-          margin-bottom: 0.9rem;
-        }
-
-        .qa-strip-header {
-          display: flex;
-          align-items: center;
-          gap: 0.35rem;
-          font-size: 0.74rem;
-          color: var(--accent-taupe-dark);
-          margin-bottom: 0.2rem;
-        }
-
-        .qa-strip-desc {
-          font-size: 0.78rem;
-          color: var(--text-secondary);
-          line-height: 1.45;
-          margin: 0;
+          margin-bottom: 1.1rem;
         }
 
         .card-tech-chips {
