@@ -21,6 +21,7 @@ export default function Navbar() {
     { label: t('Pendidikan', 'Education'), href: '#education' },
     { label: t('Pengalaman', 'Experience'), href: '#experience' },
     { label: t('Proyek', 'Projects'), href: '#projects' },
+    { label: t('Sertifikat', 'Certificates'), href: '#certificates' },
     { label: t('Keahlian', 'Skills'), href: '#skills' },
     { label: t('Kontak', 'Contact'), href: '#contact' },
   ];
@@ -223,13 +224,14 @@ export default function Navbar() {
         }
 
         .nav-item {
-          padding: 0.35rem 0.85rem;
+          padding: 0.35rem 0.72rem;
           font-size: 0.82rem;
           font-weight: 500;
           color: var(--text-secondary);
           text-decoration: none;
           border-radius: var(--radius-full);
           transition: all 0.2s ease;
+          white-space: nowrap;
         }
 
         .nav-item:hover {
@@ -342,7 +344,7 @@ export default function Navbar() {
           background: var(--bg-secondary);
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 980px) {
           .desktop-nav {
             display: none;
           }

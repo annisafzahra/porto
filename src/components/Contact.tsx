@@ -25,9 +25,9 @@ export default function Contact() {
     <section className="section-spacing contact-section reveal-on-scroll" id="contact">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title-pill">
+          <h2 className="section-title-pill-dark">
             <span>{t('Hubungi', 'Get in')}</span>
-            <span className="gradient-text">{t('Saya', 'Touch')}</span>
+            <span className="gradient-text-soft">{t('Saya', 'Touch')}</span>
           </h2>
         </div>
 
@@ -160,9 +160,16 @@ export default function Contact() {
       <style jsx>{`
         .contact-section {
           position: relative;
-          background-color: var(--bg-primary);
+          background-color: #8a6e54;
           width: 100%;
           overflow: hidden;
+        }
+
+        .gradient-text-soft {
+          background: linear-gradient(135deg, #ffffff 0%, #faedd8 50%, #dfcbb5 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          display: inline-block;
         }
 
         .contact-row {
@@ -177,20 +184,19 @@ export default function Contact() {
         .contact-col-card {
           padding: 1.35rem 1.15rem;
           background: #ffffff;
-          border: 1px solid var(--border-subtle);
+          border: 1px solid rgba(255, 255, 255, 0.9);
           border-radius: var(--radius-md);
-          box-shadow: var(--shadow-sm);
+          box-shadow: 0 8px 28px rgba(35, 24, 14, 0.16);
           display: flex;
           flex-direction: column;
           align-items: center;
           text-align: center;
-          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .contact-col-card:hover {
           transform: translateY(-4px);
-          box-shadow: var(--shadow-md);
-          border-color: var(--accent-taupe);
+          box-shadow: 0 16px 38px rgba(35, 24, 14, 0.24);
         }
 
         .card-icon-wrap {

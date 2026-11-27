@@ -33,6 +33,17 @@ export interface Project {
 
 export type ProjectItem = Project;
 
+export interface Certificate {
+  id: string;
+  title: string;
+  titleEn?: string;
+  issuer: string;
+  date: string;
+  dateEn?: string;
+  credentialId: string;
+  image: string;
+}
+
 export interface SkillItem {
   name: string;
   nameEn?: string;
@@ -466,5 +477,28 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Handled guest inquiries and resolved complaints calmly and professionally, sharpening communication and problem-solving.",
       "Coordinated with housekeeping and management to ensure operational readiness and seamless daily workflows."
     ]
+  }
+];
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    id: "yureka-word-excel",
+    title: "Mengolah Dokumen dengan Ms. Word & Ms. Excel",
+    titleEn: "Document Processing with Ms. Word & Ms. Excel",
+    issuer: "Yureka Education Center",
+    date: "20 November 2026",
+    dateEn: "November 20, 2026",
+    credentialId: "00175345-YECOOJIWZ3Z5IT",
+    image: "/certificates/yureka-word-excel.jpg"
+  },
+  {
+    id: "myskill-sqa",
+    title: "Basic QA Automation",
+    titleEn: "Basic QA Automation",
+    issuer: "MySkill",
+    date: "27 November 2026",
+    dateEn: "November 27, 2026",
+    credentialId: "MS-20261127-oz7jMkLrbILIEhuWLnQj",
+    image: "/certificates/myskill-sqa.jpg"
   }
 ];

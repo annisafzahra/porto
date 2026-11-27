@@ -121,9 +121,9 @@ export default function Skills() {
     <section className="section-spacing skills-section reveal-on-scroll" id="skills">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title-pill-dark">
+          <h2 className="section-title-pill">
             <span>{t('Keahlian', 'Technical')}</span>
-            <span className="gradient-text-soft">{t('Teknis', 'Skills')}</span>
+            <span className="gradient-text">{t('Teknis', 'Skills')}</span>
           </h2>
         </div>
 
@@ -170,30 +170,9 @@ export default function Skills() {
       <style jsx>{`
         .skills-section {
           position: relative;
-          background-color: #8a6e54;
+          background-color: var(--bg-primary);
           width: 100%;
           overflow: hidden;
-        }
-
-        .section-pill-dark {
-          background: rgba(255, 255, 255, 0.16) !important;
-          border: 1px solid rgba(255, 255, 255, 0.28) !important;
-          color: #ffffff !important;
-        }
-
-        .section-title-dark {
-          color: #ffffff !important;
-        }
-
-        .gradient-text-soft {
-          background: linear-gradient(135deg, #ffffff 0%, #faedd8 50%, #dfcbb5 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          display: inline-block;
-        }
-
-        .section-description-dark {
-          color: #f3ede4 !important;
         }
 
         .skills-grid {
@@ -208,15 +187,16 @@ export default function Skills() {
           display: flex;
           flex-direction: column;
           background: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.9);
+          border: 1px solid var(--border-subtle);
           border-radius: var(--radius-lg);
-          box-shadow: 0 8px 28px rgba(35, 24, 14, 0.16);
-          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
         }
 
         .skill-card:hover {
           transform: translateY(-5px);
-          box-shadow: 0 16px 38px rgba(35, 24, 14, 0.24);
+          box-shadow: var(--shadow-md);
+          border-color: var(--accent-taupe);
         }
 
         .skill-card-header {

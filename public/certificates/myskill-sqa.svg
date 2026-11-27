@@ -1,0 +1,47 @@
+<svg width="800" height="540" viewBox="0 0 800 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgMyskill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7faf8" />
+      <stop offset="100%" stop-color="#e8efe9" />
+    </linearGradient>
+    <linearGradient id="sealSage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f6b5f" />
+      <stop offset="100%" stop-color="#6d8c7f" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="540" rx="16" fill="url(#bgMyskill)" />
+  <rect x="28" y="28" width="744" height="484" rx="12" fill="#ffffff" stroke="#4f6b5f" stroke-width="2" />
+  <rect x="40" y="40" width="720" height="460" rx="8" fill="none" stroke="#cfe0d6" stroke-width="1.2" stroke-dasharray="6 4" />
+
+  <!-- Corner Ornaments -->
+  <path d="M40 76 V40 H76" stroke="#4f6b5f" stroke-width="3" stroke-linecap="round" />
+  <path d="M724 40 H760 V76" stroke="#4f6b5f" stroke-width="3" stroke-linecap="round" />
+  <path d="M40 464 V500 H76" stroke="#4f6b5f" stroke-width="3" stroke-linecap="round" />
+  <path d="M724 500 H760 V464" stroke="#4f6b5f" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Top Issuer -->
+  <rect x="315" y="72" width="170" height="32" rx="16" fill="#ebf1ee" stroke="#c3d6cc" />
+  <text x="400" y="93" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="12" font-weight="700" fill="#374f45" letter-spacing="1.2">MYSKILL</text>
+
+  <!-- Heading -->
+  <text x="400" y="152" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="14" font-weight="600" fill="#888278" letter-spacing="2.5">SERTIFIKAT PELATIHAN</text>
+  <text x="400" y="206" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="28" font-weight="700" fill="#1e1b18">Software Quality Assurance</text>
+
+  <line x1="235" y1="234" x2="565" y2="234" stroke="#dde7e1" stroke-width="1.5" />
+
+  <!-- Recipient -->
+  <text x="400" y="274" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="13" fill="#57524b">Diberikan kepada:</text>
+  <text x="400" y="310" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="22" font-weight="700" fill="#1e1b18">Annisa Fathimatuz Zahra</text>
+
+  <!-- Seal & Date -->
+  <circle cx="400" cy="404" r="32" fill="url(#sealSage)" />
+  <circle cx="400" cy="404" r="25" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2" />
+  <path d="M390 404 L397 411 L412 396" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+  <text x="190" y="422" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="12" font-weight="600" fill="#57524b">November 2026</text>
+  <line x1="120" y1="402" x2="260" y2="402" stroke="#cfe0d6" stroke-width="1.2" />
+
+  <text x="610" y="422" text-anchor="middle" font-family="'Poppins', sans-serif" font-size="11" fill="#888278">Placeholder: myskill-sqa.jpg</text>
+  <line x1="530" y1="402" x2="690" y2="402" stroke="#cfe0d6" stroke-width="1.2" />
+</svg>
