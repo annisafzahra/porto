@@ -2,25 +2,25 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Annisa Fathimatuz Zahra | Software Quality Assurance & System Validation',
-  description: 'Portofolio resmi Annisa Fathimatuz Zahra (A.Md.Kom) - Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,94/4,00). Spesialisasi dalam Software Quality Assurance (QA), Postman API Testing, dan verifikasi fungsionalitas sistem web modern.',
+  title: 'Annisa Fathimatuz Zahra | Informatics Graduate • Frontend Developer',
+  description: 'Portofolio resmi Annisa Fathimatuz Zahra (A.Md.Kom) - Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,94/4,00). Berpengalaman sebagai Frontend Developer (Next.js, React, Figma) dengan ketertarikan pada IT Technical Writing dan Software QA.',
   keywords: [
     'Annisa Fathimatuz Zahra',
+    'Frontend Developer',
+    'IT Technical Writer',
     'Software Quality Assurance',
-    'Software Testing',
-    'QA Engineer Indonesia',
-    'Postman API Testing',
+    'Technical Documentation',
     'Politeknik Negeri Indramayu',
     'Polindra D3 Teknik Informatika',
     'Next.js',
-    'Django REST API',
-    'Test Cases & Bug Logging'
+    'Figma',
+    'UML & Flowchart'
   ],
   authors: [{ name: 'Annisa Fathimatuz Zahra' }],
   creator: 'Annisa Fathimatuz Zahra',
   openGraph: {
-    title: 'Annisa Fathimatuz Zahra | Software Quality Assurance & System Validation',
-    description: 'Menjamin keandalan fungsionalitas perangkat lunak, integritas API Postman, dan presisi antarmuka pengguna.',
+    title: 'Annisa Fathimatuz Zahra | Informatics Graduate • Frontend Developer',
+    description: 'Lulusan D3 Teknik Informatika dengan pengalaman Frontend Development, penyusunan dokumentasi teknis/UML, dan pengujian perangkat lunak dasar.',
     type: 'website',
     locale: 'id_ID',
   },

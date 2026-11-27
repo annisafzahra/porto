@@ -7,15 +7,15 @@ import { useLanguage } from '@/context/LanguageContext';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [activeFilter, setActiveFilter] = useState<'all' | 'qa' | 'frontend'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'app' | 'uiux'>('all');
   const { language, t } = useLanguage();
 
   const filteredProjects = PROJECTS.filter((proj) => {
-    if (activeFilter === 'qa') {
-      return proj.category.toLowerCase().includes('qa') || proj.category.toLowerCase().includes('pengujian');
+    if (activeFilter === 'app') {
+      return proj.category === 'Next.js & Web' || proj.category === 'Mobile App';
     }
-    if (activeFilter === 'frontend') {
-      return proj.category.toLowerCase().includes('frontend') || proj.category.toLowerCase().includes('web');
+    if (activeFilter === 'uiux') {
+      return proj.category === 'UI/UX & Research';
     }
     return true;
   });
@@ -40,17 +40,17 @@ export default function Projects() {
             </button>
             <button
               type="button"
-              className={`filter-btn ${activeFilter === 'qa' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('qa')}
+              className={`filter-btn ${activeFilter === 'app' ? 'active' : ''}`}
+              onClick={() => setActiveFilter('app')}
             >
-              {t('Fokus SQA & API', 'SQA & API Focus')}
+              {t('Web & Aplikasi', 'Web & Mobile')}
             </button>
             <button
               type="button"
-              className={`filter-btn ${activeFilter === 'frontend' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('frontend')}
+              className={`filter-btn ${activeFilter === 'uiux' ? 'active' : ''}`}
+              onClick={() => setActiveFilter('uiux')}
             >
-              Frontend &amp; UI
+              {t('UI/UX & Analisis', 'UI/UX & Research')}
             </button>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function Projects() {
           {filteredProjects.map((project) => {
             const title = language === 'en' && project.titleEn ? project.titleEn : project.title;
             const tagline = language === 'en' && project.taglineEn ? project.taglineEn : project.tagline;
-            const qaSnippet = language === 'en' && project.qaVerificationEn ? project.qaVerificationEn[0] : project.qaVerification[0];
+            const contributionSnippet = language === 'en' && project.contributionsEn ? project.contributionsEn[0] : project.contributions[0];
 
             return (
               <div
@@ -97,15 +97,15 @@ export default function Projects() {
                 <h3 className="project-title">{title}</h3>
                 <p className="project-tagline">{tagline}</p>
 
-                {/* QA Strip */}
+                {/* Contribution Strip */}
                 <div className="qa-highlight-strip">
                   <div className="qa-strip-header">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
-                    <strong>{t('Fokus Pengujian:', 'Testing Focus:')}</strong>
+                    <strong>{t('Peran & Kontribusi:', 'Role & Contribution:')}</strong>
                   </div>
-                  <p className="qa-strip-desc">{qaSnippet}</p>
+                  <p className="qa-strip-desc">{contributionSnippet}</p>
                 </div>
 
                 {/* Tech Stack Chips */}
@@ -120,7 +120,7 @@ export default function Projects() {
 
                 {/* Card Action Trigger */}
                 <div className="card-action">
-                  <span className="action-text">{t('Detail & Hasil Pengujian', 'Details & Test Results')}</span>
+                  <span className="action-text">{t('Lihat Detail Proyek', 'View Project Details')}</span>
                   <span className="action-arrow">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>

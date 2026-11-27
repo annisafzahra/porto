@@ -85,17 +85,17 @@ export default function Certificates() {
 
         .certificates-grid {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1.75rem;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 1.1rem;
           width: 100%;
         }
 
         .certificate-card {
-          padding: 1.25rem;
+          padding: 0.85rem;
           background: #ffffff;
           border: 1px solid rgba(255, 255, 255, 0.9);
-          border-radius: var(--radius-lg);
-          box-shadow: 0 8px 28px rgba(35, 24, 14, 0.16);
+          border-radius: var(--radius-md);
+          box-shadow: 0 6px 20px rgba(35, 24, 14, 0.14);
           cursor: pointer;
           display: flex;
           flex-direction: column;
@@ -103,19 +103,19 @@ export default function Certificates() {
         }
 
         .certificate-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 16px 40px rgba(35, 24, 14, 0.24);
+          transform: translateY(-4px);
+          box-shadow: 0 14px 32px rgba(35, 24, 14, 0.22);
         }
 
         .cert-image-frame {
           position: relative;
           width: 100%;
           aspect-ratio: 16 / 10;
-          border-radius: var(--radius-md);
+          border-radius: var(--radius-sm);
           overflow: hidden;
           background: var(--bg-secondary);
           border: 1px solid var(--border-subtle);
-          margin-bottom: 1rem;
+          margin-bottom: 0.75rem;
         }
 
         .cert-thumb-img {
@@ -133,12 +133,12 @@ export default function Certificates() {
         .cert-card-info {
           display: flex;
           flex-direction: column;
-          gap: 0.25rem;
-          padding: 0 0.15rem 0.15rem;
+          gap: 0.2rem;
+          padding: 0 0.1rem 0.1rem;
         }
 
         .cert-card-title {
-          font-size: 1.1rem;
+          font-size: 0.92rem;
           font-weight: 700;
           color: var(--text-primary);
           line-height: 1.35;
@@ -146,14 +146,20 @@ export default function Certificates() {
         }
 
         .cert-card-issuer {
-          font-size: 0.85rem;
+          font-size: 0.78rem;
           font-weight: 400;
           color: var(--text-secondary);
-          line-height: 1.4;
+          line-height: 1.35;
           margin: 0;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
+          .certificates-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @media (max-width: 520px) {
           .certificates-grid {
             grid-template-columns: 1fr;
           }

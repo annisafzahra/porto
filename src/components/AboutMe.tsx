@@ -30,33 +30,29 @@ export default function AboutMe() {
               {language === 'en' ? (
                 <>
                   <p className="statement-lead">
-                    Hi! I&apos;m <strong>Annisa Fathimatuz Zahra</strong>, a fresh graduate of 
-                    <strong> D3 Teknik Informatika from Politeknik Negeri Indramayu</strong> (GPA 3.94/4.00) 
-                    with a strong interest in <strong>Software Quality Assurance</strong> and <strong>Frontend Development</strong>. 
-                    I am used to working across API testing using <strong>Postman</strong>, web application development with 
-                    <strong> Next.js</strong> and <strong>React</strong>, and ensuring software functionality and quality through structured verification.
+                    Hi! I&apos;m <strong>Annisa Fathimatuz Zahra</strong>, a fresh graduate of{' '}
+                    <strong>D3 Teknik Informatika from Politeknik Negeri Indramayu</strong> (GPA 3.94/4.00) 
+                    with internship experience as a <strong>Frontend Developer</strong> building web and mobile interfaces using <strong>Figma</strong>, <strong>Next.js</strong>, and <strong>React</strong>. I am accustomed to working from early system analysis, <strong>Flowchart &amp; UML</strong> modeling, all the way to UI implementation.
                   </p>
 
                   <div className="statement-divider"></div>
 
                   <p className="statement-id">
-                    Equipped with a solid informatics foundation and rigorous administrative discipline from my vocational background, I bring strong attention to detail, boundary test cases, and a user-centric mindset to modern software development and QA verification cycles.
+                    Alongside frontend development, I am actively building my path toward <strong>IT Technical Writing</strong> and <strong>Software Quality Assurance (QA)</strong>—supported by experience helping with <strong>API documentation</strong>, manual testing &amp; bug logging during my internship, structured document processing, and foundational training in QA &amp; Automation Testing.
                   </p>
                 </>
               ) : (
                 <>
                   <p className="statement-lead">
-                    Halo! Saya <strong>Annisa Fathimatuz Zahra</strong>, lulusan 
-                    <strong> D3 Teknik Informatika Politeknik Negeri Indramayu</strong> (IPK 3,94/4,00) 
-                    dengan minat mendalam pada <strong>Software Quality Assurance (QA)</strong> dan <strong>Frontend Development</strong>. 
-                    Saya terbiasa melakukan pengujian API menggunakan <strong>Postman</strong>, pengembangan antarmuka web modern dengan 
-                    <strong> Next.js</strong> dan <strong>React</strong>, serta memastikan keandalan fungsionalitas perangkat lunak melalui pengujian yang terstruktur.
+                    Halo! Saya <strong>Annisa Fathimatuz Zahra</strong>, lulusan{' '}
+                    <strong>D3 Teknik Informatika Politeknik Negeri Indramayu</strong> (IPK 3,94/4,00) 
+                    dengan pengalaman magang sebagai <strong>Frontend Developer</strong> menggunakan <strong>Figma</strong>, <strong>Next.js</strong>, dan <strong>React</strong>. Saya terbiasa terlibat dari tahap analisis kebutuhan, perancangan alur sistem (<strong>Flowchart &amp; UML</strong>), hingga implementasi antarmuka aplikasi.
                   </p>
 
                   <div className="statement-divider"></div>
 
                   <p className="statement-id">
-                    Latar belakang akademik Teknik Informatika yang diperkuat disiplin kerja operasional perhotelan membentuk kebiasaan kerja yang teliti, terbiasa memeriksa detail alur sistem dan boundary input formulir, serta berorientasi kuat pada kenyamanan pengguna akhir.
+                    Selain pengembangan frontend, saya juga memfokuskan ketertarikan pada bidang <strong>IT Technical Writing</strong> dan <strong>Software Quality Assurance (QA)</strong>—berbekal pengalaman membantu penyusunan <strong>dokumentasi API</strong> pasca-pengujian, pengujian manual &amp; pencatatan bug saat magang, serta pelatihan pengolahan dokumen, QA, dan dasar automation testing.
                   </p>
                 </>
               )}

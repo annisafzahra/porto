@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Project } from '@/data/portfolioData';
 import { useLanguage } from '@/context/LanguageContext';
@@ -10,13 +10,15 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+const emptySubscribe = () => () => {};
+
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { language, t } = useLanguage();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -41,7 +43,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const problem = language === 'en' && project.problemEn ? project.problemEn : project.problem;
   const solution = language === 'en' && project.solutionEn ? project.solutionEn : project.solution;
   const keyFeatures = language === 'en' && project.keyFeaturesEn ? project.keyFeaturesEn : project.keyFeatures;
-  const qaVerification = language === 'en' && project.qaVerificationEn ? project.qaVerificationEn : project.qaVerification;
+  const contributions = language === 'en' && project.contributionsEn ? project.contributionsEn : project.contributions;
 
   const modalContent = (
     <div className="modal-backdrop" onClick={onClose} id="project-detail-modal">
@@ -98,7 +100,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </h2>
             <p className="modal-tagline">{tagline}</p>
 
-            {/* QA Verification Box */}
+            {/* Role & Contributions Box */}
             <div className="modal-qa-box">
               <h4>
                 <span className="qa-badge-icon">
@@ -106,15 +108,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
                 </span>
-                {t('Verifikasi & Cakupan Pengujian (SQA)', 'QA Verification & Test Scope (SQA)')}
+                {t('Peran & Kontribusi Pengerjaan', 'Role & Key Contributions')}
               </h4>
               <div className="qa-checklist">
-                {qaVerification.map((qaItem, idx) => (
+                {contributions.map((item, idx) => (
                   <div key={idx} className="qa-item">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="qa-bullet-svg">
                       <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
-                    <span>{qaItem}</span>
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>

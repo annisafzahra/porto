@@ -45,7 +45,7 @@ export default function Hero() {
           {/* Prominent Bold Role Subtitle */}
           <div className="hero-role-headline" id="hero-role-headline">
             <span className="role-accent-bar"></span>
-            <h2 className="role-text">Software Quality Assurance &amp; Frontend Developer</h2>
+            <h2 className="role-text">Informatics Graduate • Frontend Developer</h2>
           </div>
 
           {/* Clean Action Buttons */}

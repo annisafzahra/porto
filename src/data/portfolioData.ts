@@ -16,8 +16,8 @@ export interface Project {
   solutionEn?: string;
   keyFeatures: string[];
   keyFeaturesEn?: string[];
-  qaVerification: string[];
-  qaVerificationEn?: string[];
+  contributions: string[];
+  contributionsEn?: string[];
   techStack: string[];
   designAspects: string[];
   designAspectsEn?: string[];
@@ -79,10 +79,10 @@ export interface ExperienceItem {
 export const PERSONAL_INFO = {
   name: "Annisa Fathimatuz Zahra",
   nickname: "Annisa",
-  title: "Software Quality Assurance & Frontend Developer",
-  subTitle: "Lulusan D3 Teknik Informatika Polindra (IPK 3,94/4,00) dengan fokus pada pengujian API Postman, verifikasi sistem web, dan implementasi frontend Next.js.",
-  subTitleEn: "Informatics Engineering Graduate from Polindra (GPA 3.94/4.00) specializing in Postman API testing, web system verification, and Next.js frontend development.",
-  headline: "Informatics Engineering Graduate | Software QA & Frontend Development",
+  title: "Informatics Graduate • Frontend Developer",
+  subTitle: "Lulusan D3 Teknik Informatika Polindra (IPK 3,94/4,00) dengan pengalaman magang Frontend Developer serta ketertarikan pada IT Technical Writing dan Software QA.",
+  subTitleEn: "Informatics Engineering Graduate from Polindra (GPA 3.94/4.00) with Frontend Developer internship experience and strong interest in IT Technical Writing and Software QA.",
+  headline: "Informatics Graduate | Frontend Developer, Technical Documentation & QA",
   education: {
     degree: "Diploma III (A.Md.Kom)",
     degreeEn: "Associate Degree in Computer Science (A.Md.Kom)",
@@ -93,8 +93,8 @@ export const PERSONAL_INFO = {
     gpa: "3.94 / 4.00",
     status: "Lulusan Berprestasi (IPK 3,94)",
     statusEn: "Honors Graduate (GPA 3.94/4.00)",
-    highlight: "Fokus pada rekayasa web, perancangan antarmuka, basis data relasional, dan analisis sistem. Tugas akhir: Sistem Pendukung Keputusan K-Means Clustering.",
-    highlightEn: "Focused on web engineering, user interface design, relational databases, and systems analysis. Final Project: Decision Support System using K-Means Clustering."
+    highlight: "Fokus pada rekayasa web, perancangan antarmuka, UML & flowchart, basis data relasional, dan analisis sistem. Tugas akhir: Sistem Pendukung Keputusan K-Means Clustering.",
+    highlightEn: "Focused on web engineering, UI design, UML & flowcharts, relational databases, and systems analysis. Final Project: Decision Support System using K-Means Clustering."
   },
   secondaryEducation: {
     degree: "Sekolah Menengah Kejuruan (SMK)",
@@ -108,16 +108,16 @@ export const PERSONAL_INFO = {
   },
   location: "Indramayu, Jawa Barat",
   locationEn: "Indramayu & Cirebon, West Java",
-  availability: "Terbuka untuk posisi Software QA / Testing / Frontend (Full-Time / Remote / On-Site)",
-  availabilityEn: "Open for Software QA / Testing / Frontend positions (Full-Time / Remote / On-Site)",
+  availability: "Terbuka untuk posisi Frontend Developer / IT Technical Writer / Junior QA (Full-Time / Remote / On-Site)",
+  availabilityEn: "Open for Frontend Developer / IT Technical Writer / Junior QA positions (Full-Time / Remote / On-Site)",
   email: "annisafzahra1117@gmail.com",
   phone: "+62 895 325 841 902",
   phoneDisplay: "+62 895-3258-41902",
   whatsappUrl: "https://wa.me/62895325841902",
   github: "https://github.com/annisafzahra",
   linkedin: "https://www.linkedin.com/in/annisa-fathimatuz-zahra-231228445",
-  aboutEn: "Hi! I'm Annisa Fathimatuz Zahra, a fresh graduate of D3 Teknik Informatika from Politeknik Negeri Indramayu (GPA 3.94/4.00) with a strong interest in Software Quality Assurance and frontend development. I am used to working across API testing using Postman, web application development with Next.js and React, and ensuring software functionality and quality through structured verification.",
-  aboutId: "Halo! Saya Annisa Fathimatuz Zahra, lulusan D3 Teknik Informatika dari Politeknik Negeri Indramayu (IPK 3,94/4,00) dengan minat mendalam pada Software Quality Assurance (QA) dan frontend development. Saya terbiasa melakukan pengujian API menggunakan Postman, pengembangan antarmuka web modern dengan Next.js dan React, serta memastikan fungsionalitas dan kualitas perangkat lunak melalui pengujian yang terstruktur."
+  aboutEn: "Hi! I'm Annisa Fathimatuz Zahra, a fresh graduate of D3 Teknik Informatika from Politeknik Negeri Indramayu (GPA 3.94/4.00) with internship experience as a Frontend Developer using Figma, Next.js, and React. Alongside frontend work, I am accustomed to Flowchart & UML modeling, assisting with API documentation, manual testing, and structured document preparation.",
+  aboutId: "Halo! Saya Annisa Fathimatuz Zahra, lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,94/4,00) dengan pengalaman magang sebagai Frontend Developer menggunakan Figma, Next.js, dan React. Di samping pengembangan frontend, saya juga terbiasa membuat Flowchart & UML, membantu dokumentasi API, pengujian manual, serta penyusunan dokumen teknis yang terstruktur."
 };
 
 export const PROJECTS: Project[] = [
@@ -129,58 +129,54 @@ export const PROJECTS: Project[] = [
     badge: "Tugas Akhir (IPK 3,94)",
     badgeEn: "Final Project (GPA 3.94)",
     partner: "Riset Akademik Polindra",
-    tagline: "Sistem pendukung keputusan rekomendasi penjurusan siswa berbasis web dengan validasi kuesioner bertingkat.",
-    taglineEn: "Web-based student major recommendation decision support system with multi-step questionnaire validation.",
-    overview: "Aplikasi web untuk membantu rekomendasi peminatan siswa kelas IX dengan algoritma Machine Learning K-Means Clustering menggunakan Next.js, Django REST API, dan PostgreSQL.",
-    overviewEn: "Web application aiding ninth-grade specialization recommendations using K-Means Clustering machine learning algorithm with Next.js, Django REST API, and PostgreSQL.",
-    problem: "Penjurusan manual memerlukan waktu lama dan rentan inkonsistensi penilaian saat mengolah puluhan data minat dan nilai siswa.",
-    problemEn: "Manual major placement required extensive time and suffered from assessment inconsistencies when processing dozens of student interest and grade variables.",
-    solution: "Merancang antarmuka formulir bertahap dengan validasi input batas nilai (boundary check) serta visualisasi hasil klaster yang mudah dipahami.",
-    solutionEn: "Designed a multi-step form interface with input boundary validation checks and intuitive cluster result visualizations.",
+    tagline: "Aplikasi web rekomendasi penjurusan siswa dengan K-Means Clustering yang dikerjakan mandiri dari analisis hingga dokumentasi.",
+    taglineEn: "Web-based student major recommendation system using K-Means Clustering built end-to-end from analysis to documentation.",
+    overview: "Proyek Tugas Akhir yang dikerjakan penuh secara mandiri dari awal hingga akhir (Bab 1 sampai Bab 5), mencakup analisis kebutuhan, UML, UI/UX, implementasi Next.js, Django REST API, PostgreSQL, hingga testing dan dokumentasi.",
+    overviewEn: "Final project built independently end-to-end (Chapters 1 to 5), covering requirements analysis, UML modeling, UI/UX, full-stack implementation with Next.js, Django REST API, PostgreSQL, web testing, and final documentation.",
+    problem: "Penjurusan manual memerlukan waktu lama dan rentan inkonsistensi penilaian saat mengolah banyak variabel minat dan nilai siswa.",
+    problemEn: "Manual major placement required extensive time and suffered from assessment inconsistencies when processing multiple student interest and grade variables.",
+    solution: "Merancang alur sistem, UML, dan antarmuka kuesioner bertahap yang terhubung dengan perhitungan K-Means Clustering di backend Django REST API & PostgreSQL.",
+    solutionEn: "Designed system flows, UML diagrams, and a multi-step questionnaire UI connected to K-Means Clustering calculations on a Django REST API & PostgreSQL backend.",
     keyFeatures: [
-      "Formulir asesmen bertahap dengan validasi batas input nilai siswa",
-      "Kalkulasi klaster K-Means otomatis via endpoint API Django REST",
-      "Visualisasi ringkasan hasil pengelompokan jurusan",
-      "Tampilan responsif untuk desktop lab sekolah maupun ponsel"
+      "Formulir asesmen bertahap dengan validasi input nilai siswa",
+      "Kalkulasi pengelompokan jurusan otomatis menggunakan algoritma K-Means",
+      "Visualisasi ringkasan hasil klaster untuk siswa dan guru",
+      "Tampilan responsif untuk penggunaan desktop maupun ponsel"
     ],
     keyFeaturesEn: [
-      "Multi-step assessment form with input boundary checks on student scores",
-      "Automated K-Means cluster calculation via Django REST API endpoint",
-      "Intuitive summary visualization of departmental cluster assignments",
-      "Fully responsive layout optimized for lab desktops and mobile devices"
+      "Multi-step assessment form with student score input validation",
+      "Automated major grouping calculation powered by K-Means clustering",
+      "Clear cluster summary visualization for students and teachers",
+      "Responsive interface supporting both desktop and mobile screens"
     ],
-    qaVerification: [
-      "Boundary testing: validasi rentang angka kuesioner agar input di luar skala ditolak sistem.",
-      "Verifikasi status code dan format payload JSON dari REST API kalkulasi.",
-      "Pengujian navigasi form bertahap untuk mencegah data ter-reset sebelum submit.",
-      "Pemeriksaan konsistensi UI pada berbagai ukuran layar (mobile & desktop)."
+    contributions: [
+      "Menganalisis kebutuhan sistem, merancang UML, dan menyusun laporan dokumentasi Tugas Akhir.",
+      "Merancang UI/UX dan membangun kode penuh menggunakan Next.js, Django REST API, serta PostgreSQL.",
+      "Mengimplementasikan perhitungan algoritma K-Means Clustering hingga proses testing aplikasi web."
     ],
-    qaVerificationEn: [
-      "Boundary testing: verified questionnaire numeric ranges to strictly reject out-of-scale inputs.",
-      "Verified HTTP status codes and JSON payload integrity from calculation REST APIs.",
-      "Form navigation step tests to prevent unsaved state resets prior to submission.",
-      "Cross-viewport UI consistency checks across mobile and desktop screens."
+    contributionsEn: [
+      "Conducted requirements analysis, created UML diagrams, and authored the complete thesis documentation.",
+      "Designed UI/UX interfaces and built full-stack features with Next.js, Django REST API, and PostgreSQL.",
+      "Implemented K-Means Clustering calculations and executed functional web application testing."
     ],
-    techStack: ["Next.js", "Django REST API", "PostgreSQL", "Python", "Postman", "Vercel"],
+    techStack: ["Next.js", "Django REST API", "PostgreSQL", "Python", "UML", "Vercel"],
     designAspects: [
       "Struktur form bertingkat untuk mengurangi beban visual pengguna",
       "Hierarki teks yang jelas untuk memudahkan pengisian data",
-      "Tampilan grafik ringkas yang mudah dibaca siswa dan guru"
+      "Tampilan ringkas yang mudah dipahami siswa dan guru"
     ],
     designAspectsEn: [
-      "Multi-step form architecture to reduce cognitive cognitive load",
-      "Clean typographic hierarchy for seamless data entry",
-      "Concise graphical summary accessible to students and faculty"
+      "Multi-step form structure to keep data entry focused and simple",
+      "Clear typographic hierarchy for smooth questionnaire flow",
+      "Concise result summary easy to read by students and teachers"
     ],
     metrics: [
-      "Berhasil diuji dengan dataset nilai siswa kelas IX",
-      "Seluruh skenario pengujian kalkulasi dan alur form terverifikasi",
-      "Waktu kalkulasi instan di bawah 2 detik per submit"
+      "Proyek Tugas Akhir diselesaikan menyeluruh hingga sidang (IPK 3,94)",
+      "Seluruh alur form dan kalkulasi K-Means teruji berjalan sesuai kebutuhan"
     ],
     metricsEn: [
-      "Successfully validated with ninth-grade student datasets",
-      "All calculation edge cases and form flow scenarios passed",
-      "Sub-2-second instant calculation response per submission"
+      "Completed end-to-end as Final Thesis Project (GPA 3.94)",
+      "All assessment flows and K-Means calculations verified working"
     ],
     accentColor: "#8c735d",
     image: "/projects/spk-kmeans.jpg",
@@ -196,56 +192,52 @@ export const PROJECTS: Project[] = [
     partner: "CV. Indokoding Sukses Makmur",
     tagline: "Aplikasi operasional internal untuk pencatatan jam lembur otomatis dan tracking reimbursement.",
     taglineEn: "Internal operational app for automated overtime logging and claim reimbursement tracking.",
-    overview: "Aplikasi mobile internal korporat untuk memfasilitasi administrasi harian karyawan CV. Indokoding, mulai dari pencatatan lembur hingga monitoring status reimbursement.",
-    overviewEn: "Internal enterprise mobile app facilitating daily employee administration at CV. Indokoding, from overtime hours logging to reimbursement status monitoring.",
+    overview: "Proyek magang kuliah dengan peran sebagai Frontend Developer—mulai dari riset referensi, diskusi klien, desain Figma, implementasi frontend, hingga pengujian manual dan pelaporan bug.",
+    overviewEn: "College internship project as Frontend Developer—handling design research, client requirement discussions, Figma UI design, frontend implementation, manual testing, and bug documentation.",
     problem: "Pengajuan lembur dan bukti reimbursement yang sebelumnya dikirim lewat pesan chat sering tercecer dan memperlambat rekapitulasi bulanan.",
-    problemEn: "Overtime submissions and reimbursement receipts previously sent via chat apps were often misplaced, delaying monthly accounting reconciliation.",
-    solution: "Membangun antarmuka mobile dengan validasi input formulir lembur dan alur status tracking persetujuan yang transparan.",
-    solutionEn: "Engineered a mobile interface featuring validated overtime entry forms and transparent multi-tier approval tracking.",
+    problemEn: "Overtime submissions and reimbursement receipts previously sent via chat apps were often misplaced, delaying monthly reconciliation.",
+    solution: "Merancang antarmuka mobile di Figma bersama klien dan mengimplementasikannya pada sisi frontend agar proses pengajuan dan pemantauan status lebih terstruktur.",
+    solutionEn: "Designed mobile interfaces in Figma with client feedback and implemented the frontend screens for structured submission and status tracking.",
     keyFeatures: [
-      "Kalkulasi durasi jam lembur berdasarkan input jam kerja",
-      "Form pengajuan klaim biaya dengan upload file bukti struk",
-      "Status badge real-time (Pending, Approved, Rejected)",
-      "Pemisahan tampilan hak akses karyawan dan verifikator"
+      "Form pencatatan durasi jam lembur karyawan",
+      "Form pengajuan klaim biaya dengan unggah foto bukti struk",
+      "Pemantauan status pengajuan (Pending, Approved, Rejected)",
+      "Tampilan sesuai kebutuhan pengguna internal perusahaan"
     ],
     keyFeaturesEn: [
-      "Automated overtime duration calculation based on shift check-ins",
-      "Expense claim submission form supporting receipt attachment uploads",
-      "Real-time status badges (Pending, Approved, Rejected)",
-      "Role-based view separation between employees and managers"
+      "Employee overtime duration logging form",
+      "Expense claim submission form supporting receipt photo uploads",
+      "Submission status tracking (Pending, Approved, Rejected)",
+      "Clean interface tailored for internal company users"
     ],
-    qaVerification: [
-      "Pengujian endpoint API pengajuan klaim via Postman (GET, POST, PATCH).",
-      "Verifikasi handling tipe file dan batas ukuran maksimal upload foto bukti.",
-      "Uji skenario jam lembur lintas hari (melewati pukul 00:00).",
-      "Pemeriksaan kesesuaian komponen visual antar perangkat Android."
+    contributions: [
+      "Mencari referensi desain, berdiskusi dengan klien pengguna, dan membuat desain UI di Figma.",
+      "Mengimplementasikan kode frontend mobile agar sesuai dengan rancangan Figma.",
+      "Melakukan testing manual setelah integrasi backend selesai serta mendokumentasikan temuan bug."
     ],
-    qaVerificationEn: [
-      "Comprehensive Postman API endpoint testing for claim submissions (GET, POST, PATCH).",
-      "File MIME-type validation and max size upload boundary checks on receipt images.",
-      "Cross-midnight overtime scenario testing (hours crossing 00:00).",
-      "Component layout and typography consistency verification across Android devices."
+    contributionsEn: [
+      "Researched design references, gathered requirements from client users, and designed UI screens in Figma.",
+      "Implemented mobile frontend code faithful to Figma specifications.",
+      "Performed manual testing after backend integration and documented bug findings for fixes."
     ],
-    techStack: ["React Native", "Expo", "Django Backend", "Postman", "Figma"],
+    techStack: ["React Native", "Expo", "Figma", "Manual Testing", "Bug Reporting"],
     designAspects: [
-      "Tata letak mobile yang ringkas untuk input data cepat di lapangan",
-      "Notifikasi status visual yang kontras agar mudah dipantau",
-      "Form pengisian terstruktur dengan pesan error yang jelas"
+      "Tata letak mobile yang ringkas untuk input data cepat",
+      "Indikator status visual agar mudah dipantau",
+      "Form pengisian terstruktur sesuai kebutuhan klien"
     ],
     designAspectsEn: [
-      "Compact mobile layout optimized for rapid field entries",
-      "High-contrast status indicators for glanceable status monitoring",
-      "Structured form inputs with explicit inline error messaging"
+      "Compact mobile layout built for quick daily data entry",
+      "Clear visual status indicators for easy tracking",
+      "Structured forms aligned with client workflow discussions"
     ],
     metrics: [
-      "Mempercepat waktu rekonsiliasi pengajuan lembur tim",
-      "Pengujian alur input struk berjalan stabil tanpa force close",
-      "Implementasi layout sesuai dengan rancangan Figma"
+      "Desain dan implementasi frontend diselesaikan sesuai kebutuhan klien",
+      "Temuan bug saat pengujian manual terdokumentasi dan terselesaikan"
     ],
     metricsEn: [
-      "Significantly accelerated team overtime reconciliation cycles",
-      "Zero crash reports during receipt upload stress testing",
-      "100% layout fidelity matching Figma component specifications"
+      "Frontend UI delivered in alignment with client requirements",
+      "Manual testing issues documented and resolved with backend team"
     ],
     accentColor: "#546e63",
     image: "/projects/payroll-app.jpg",
@@ -259,58 +251,54 @@ export const PROJECTS: Project[] = [
     badge: "Proyek Magang Indokoding",
     badgeEn: "Indokoding Internship Project",
     partner: "CV. Indokoding Sukses Makmur",
-    tagline: "Portal profil perusahaan dengan panel admin CRUD untuk pembaruan katalog layanan.",
-    taglineEn: "Corporate profile portal with authenticated CRUD admin dashboard for catalog updates.",
-    overview: "Website resmi CV. Indokoding sebagai media etalase proyek dan layanan teknologi, dilengkapi panel admin konten untuk staf internal.",
-    overviewEn: "Official corporate website showcase for CV. Indokoding tech services and client projects, equipped with an internal content management portal.",
-    problem: "Pembaruan informasi portofolio sebelumnya harus mengubah kode secara manual sehingga memakan waktu dan berisiko salah deploy.",
-    problemEn: "Updating portfolio items previously required manual code edits, risking misconfigurations during production deployments.",
-    solution: "Mengembangkan website Next.js dengan dashboard admin terautentikasi untuk kemudahan manajemen konten secara mandiri.",
-    solutionEn: "Developed a modern Next.js website with authenticated admin dashboard allowing non-technical staff to manage services and articles.",
+    tagline: "Pembaruan portal profil perusahaan dan panel admin konten berbasis web.",
+    taglineEn: "Corporate profile portal refresh and web-based content management dashboard.",
+    overview: "Proyek magang kuliah dengan peran sebagai Frontend Developer untuk memperbarui tampilan website perusahaan mulai dari riset referensi, diskusi klien, desain Figma, hingga coding frontend.",
+    overviewEn: "College internship project as Frontend Developer refreshing the corporate website—from visual research and client discussions to Figma UI design and frontend coding.",
+    problem: "Tampilan website lama perlu diperbarui dan pembaruan konten portofolio sebelumnya harus mengubah kode secara manual.",
+    problemEn: "The previous company website needed a modern UI refresh and easier content updates without manual code edits.",
+    solution: "Merancang ulang antarmuka web di Figma sesuai masukan klien lalu mengimplementasikannya pada sisi frontend Next.js beserta tampilan panel kelola konten.",
+    solutionEn: "Redesigned the web interface in Figma based on client discussions and implemented the responsive Next.js frontend and admin views.",
     keyFeatures: [
-      "Panel dashboard CRUD untuk layanan, artikel, dan daftar klien",
-      "Autentikasi akun admin berbasis Firebase Auth",
-      "Rendering halaman cepat dengan Next.js SSR",
-      "Struktur SEO teroptimasi untuk pencarian Google"
+      "Tampilan profil perusahaan, layanan, dan etalase proyek yang diperbarui",
+      "Antarmuka panel kelola konten untuk layanan dan portofolio",
+      "Tata letak responsif untuk tampilan desktop maupun mobile",
+      "Struktur halaman web yang rapi menggunakan Next.js"
     ],
     keyFeaturesEn: [
-      "CRUD dashboard panel for services, news articles, and client portfolios",
-      "Secure admin authentication powered by Firebase Auth",
-      "Fast server-side page rendering via Next.js SSR",
-      "Structured SEO metadata optimized for search engine indexing"
+      "Refreshed company profile, services, and project showcase views",
+      "Admin content management interface for services and portfolios",
+      "Responsive layout across desktop and mobile viewports",
+      "Clean web page architecture built with Next.js"
     ],
-    qaVerification: [
-      "Uji proteksi route: memastikan halaman admin tidak bisa diakses tanpa sesi login.",
-      "Verifikasi operasi CRUD: Create, Read, Update, Delete data tersinkronisasi benar.",
-      "Pencatatan temuan bug layout dan perbaikan form validation sebelum rilis.",
-      "Audit performa loading halaman menggunakan DevTools dan Lighthouse."
+    contributions: [
+      "Mencari referensi desain untuk pembaruan tampilan website perusahaan.",
+      "Berdiskusi langsung dengan klien untuk menyelaraskan kebutuhan konten dan tampilan.",
+      "Membuat desain antarmuka di Figma serta mengimplementasikannya ke dalam kode frontend."
     ],
-    qaVerificationEn: [
-      "Route protection testing: validated admin redirects for unauthenticated sessions.",
-      "CRUD synchronization testing: verified database persistence and cache revalidation.",
-      "Bug logging on form validations and UI layout glitches prior to staging release.",
-      "Performance and network waterfall audits using Chrome DevTools and Lighthouse."
+    contributionsEn: [
+      "Researched modern web design references for the corporate site refresh.",
+      "Discussed content structure and visual expectations directly with clients.",
+      "Created UI designs in Figma and implemented them into responsive frontend code."
     ],
-    techStack: ["Next.js", "Firebase Auth", "Firestore", "Postman", "CSS Modules", "Vercel"],
+    techStack: ["Next.js", "Figma", "Firebase Auth", "Firestore", "CSS Modules"],
     designAspects: [
-      "Gaya visual korporat yang bersih dan mudah dibaca",
-      "Form editor admin yang sederhana bagi pengguna non-teknis",
-      "Navigasi rapi yang responsif di berbagai resolusi layar"
+      "Gaya visual korporat yang bersih dan profesional",
+      "Tampilan panel admin yang sederhana bagi pengguna",
+      "Navigasi responsif di berbagai ukuran layar"
     ],
     designAspectsEn: [
-      "Clean, modern corporate aesthetics emphasizing readability",
-      "Intuitive admin form controls designed for non-technical users",
-      "Seamless responsive navigation across mobile, tablet, and desktop viewports"
+      "Clean, professional corporate visual presentation",
+      "Simple admin interface tailored for non-technical staff",
+      "Responsive navigation across screen sizes"
     ],
     metrics: [
-      "Kecepatan loading FCP di bawah 1,5 detik di Vercel",
-      "Skor performa dan aksesibilitas Lighthouse di atas 90",
-      "Update konten portofolio dapat dilakukan instan tanpa build ulang"
+      "Desain pembaruan web disetujui oleh klien dan tim internal",
+      "Implementasi frontend berjalan konsisten dengan desain Figma"
     ],
     metricsEn: [
-      "Sub-1.5s First Contentful Paint loading speed deployed on Vercel",
-      "90+ Lighthouse score across Performance, Accessibility, and Best Practices",
-      "Instant real-time portfolio updates without rebuild or deployment downtime"
+      "Redesigned layout approved by client and internal team",
+      "Frontend implementation delivered matching Figma prototypes"
     ],
     accentColor: "#7a6252",
     image: "/projects/corporate-cms.jpg",
@@ -321,61 +309,57 @@ export const PROJECTS: Project[] = [
     title: "Katalog & Sirkulasi Perpustakaan Daerah",
     titleEn: "Regional Library Catalog & Circulation System",
     category: "UI/UX & Research",
-    badge: "Instansi Daerah",
-    badgeEn: "Government Agency",
+    badge: "Proyek Kuliah",
+    badgeEn: "Academic Project",
     partner: "Disarpus Kabupaten Indramayu",
-    tagline: "Perancangan sistem pencarian katalog buku dan reservasi peminjaman pemustaka.",
-    taglineEn: "Interface design and workflow prototype for book catalog lookup and reservation.",
-    overview: "Desain antarmuka dan prototipe sistem sirkulasi buku digital untuk memudahkan pengunjung memeriksa ketersediaan koleksi sebelum datang ke perpustakaan.",
-    overviewEn: "UI/UX prototype for a digital book circulation platform enabling citizens to check real-time book availability and reserve titles in advance.",
-    problem: "Pengunjung sering kali kesulitan mencari lokasi rak buku dan baru mengetahui buku sedang dipinjam saat sudah berada di lokasi.",
-    problemEn: "Patrons struggled finding physical shelf locations and frequently discovered desired titles were already on loan only upon arriving.",
-    solution: "Merancang alur pencarian buku dengan filter status ketersediaan rak dan alur peminjaman yang mudah digunakan masyarakat umum.",
-    solutionEn: "Designed catalog search workflows with shelf availability filters and an intuitive reservation queue system.",
+    tagline: "Analisis kebutuhan, perancangan UML, desain UI/UX, serta pengujian alur katalog buku pemustaka.",
+    taglineEn: "Requirements analysis, UML modeling, UI/UX design, and functional testing for library catalog lookup.",
+    overview: "Proyek kuliah perancangan sistem sirkulasi buku digital untuk memudahkan pengunjung memeriksa ketersediaan koleksi sebelum datang ke perpustakaan.",
+    overviewEn: "Academic project designing a digital book circulation system enabling library visitors to check book availability and reserve titles ahead of time.",
+    problem: "Pengunjung sering kesulitan mengetahui ketersediaan dan lokasi rak buku sebelum datang ke perpustakaan.",
+    problemEn: "Visitors struggled to know book availability and shelf locations before visiting the library.",
+    solution: "Menyusun analisis kebutuhan, diagram UML, desain antarmuka katalog buku, serta melakukan pengujian dan pencatatan bug alur peminjaman.",
+    solutionEn: "Prepared requirements analysis, UML diagrams, catalog UI design, and performed flow testing along with bug logging.",
     keyFeatures: [
-      "Pencarian koleksi buku berdasarkan judul, pengarang, dan nomor rak DDC",
+      "Pencarian koleksi buku berdasarkan judul, pengarang, dan kategori rak",
       "Informasi status ketersediaan koleksi secara langsung",
       "Alur pengajuan peminjaman bertahap dengan tiket reservasi",
-      "Desain ramah pembaca berbagai rentang usia"
+      "Desain antarmuka yang mudah dipahami masyarakat umum"
     ],
     keyFeaturesEn: [
-      "Multi-facet book search by title, author, and DDC shelf classification",
-      "Real-time collection availability status badges",
-      "Step-by-step reservation flow generating digital pickup passes",
-      "Accessible design tailored across diverse community age demographics"
+      "Book collection search by title, author, and shelf category",
+      "Clear book availability status indicators",
+      "Step-by-step reservation flow with pickup pass",
+      "Accessible interface designed for general library visitors"
     ],
-    qaVerification: [
-      "Pengujian input query pencarian: karakter khusus, spasi berlebih, dan string kosong.",
-      "Verifikasi konsistensi status buku (Tersedia / Dipinjam) pada hasil pencarian.",
-      "Pemeriksaan kontras teks dan keterbacaan sesuai standar aksesibilitas WCAG.",
-      "Uji alur user journey dari halaman cari sampai tiket terbit tanpa broken flow."
+    contributions: [
+      "Menganalisis kebutuhan sistem dan menyusun pemodelan diagram UML.",
+      "Merancang alur pengalaman pengguna (UI/UX) serta desain antarmuka aplikasi.",
+      "Melakukan pengujian fungsional sistem dan mencatat temuan bug untuk perbaikan."
     ],
-    qaVerificationEn: [
-      "Search input boundary tests: special characters, trailing spaces, and empty queries.",
-      "Verified inventory status consistency (Available vs. On-Loan) on search result lists.",
-      "Text contrast and font sizing audits adhering to WCAG AA accessibility standards.",
-      "End-to-end user journey walkthroughs from initial discovery to pass issuance."
+    contributionsEn: [
+      "Analyzed system requirements and modeled system flows using UML diagrams.",
+      "Designed user experience flows (UI/UX) and interface screens.",
+      "Executed functional testing and documented bug reports for improvement."
     ],
-    techStack: ["Laravel", "MySQL", "Figma", "JavaScript", "HTML / CSS"],
+    techStack: ["Figma", "UML", "Laravel", "MySQL", "Manual Testing"],
     designAspects: [
-      "Pemetaan user journey pemustaka dari rumah ke meja sirkulasi",
-      "High-fidelity prototype interaktif di Figma",
-      "Tipografi dengan rasio kontras tinggi untuk kenyamanan mata"
+      "Pemetaan user journey pemustaka dari pencarian hingga reservasi",
+      "Desain antarmuka yang bersih dan mudah dibaca",
+      "Tipografi dengan kontras yang jelas untuk kenyamanan pengguna"
     ],
     designAspectsEn: [
-      "Comprehensive patron user journey mapping from home search to circulation desk",
-      "Interactive high-fidelity Figma component prototypes",
-      "High-contrast typography system designed for optical comfort"
+      "Clear user journey mapping from book search to reservation",
+      "Clean and legible interface design",
+      "High-contrast typography for comfortable reading"
     ],
     metrics: [
-      "Desain prototipe tuntas dan disetujui pihak pengelola perpustakaan",
-      "Mengurangi durasi pencarian manual koleksi di rak fisik",
-      "Struktur antarmuka telah diuji nyaman di layar smartphone"
+      "Rancangan sistem dan desain UI/UX disetujui pengelola perpustakaan",
+      "Alur pencarian hingga reservasi diuji dan bug terdokumentasi rapi"
     ],
     metricsEn: [
-      "Prototype approved by regional library stakeholders",
-      "Projected 60% reduction in manual shelf lookup times",
-      "Tested and validated for smooth thumb-zone interactions on mobile"
+      "System design and UI/UX prototype approved by library stakeholders",
+      "Search-to-reservation flow tested with issues clearly documented"
     ],
     accentColor: "#617066",
     image: "/projects/perpusda-catalog.jpg",
@@ -385,42 +369,42 @@ export const PROJECTS: Project[] = [
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Software QA & Pengujian",
-    titleEn: "Software QA & Testing",
-    description: "Pengujian fungsionalitas, validasi endpoint API, dan dokumentasi temuan bug.",
-    descriptionEn: "Functional testing, API endpoint validation, and structured bug tracking.",
+    title: "Frontend & UI/UX",
+    titleEn: "Frontend & UI/UX",
+    description: "Pengembangan antarmuka web responsif dari riset dan desain Figma hingga implementasi kode.",
+    descriptionEn: "Building responsive web interfaces from visual research and Figma design to frontend code.",
     skills: [
-      { name: "Postman API Testing", nameEn: "Postman API Testing", level: "Request, collections, dan status check", levelEn: "Requests, collections, and status verification", iconType: "shield" },
-      { name: "Manual Functional Testing", nameEn: "Manual Functional Testing", level: "Skenario pengujian, boundary & edge cases", levelEn: "Test scenarios, boundary, & edge cases", iconType: "check" },
-      { name: "Bug Logging & Reporting", nameEn: "Bug Logging & Reporting", level: "Dokumentasi temuan & langkah reproduksi", levelEn: "Issue documentation & reproduction steps", iconType: "target" },
-      { name: "API Response Inspection", nameEn: "API Response Inspection", level: "Status code, headers, payload JSON", levelEn: "Status codes, headers, and JSON payloads", iconType: "eye" },
-      { name: "Cross-Device Verification", nameEn: "Cross-Device Verification", level: "Pengecekan tampilan mobile & desktop", levelEn: "Responsive layout & browser verification", iconType: "layers" }
+      { name: "Next.js & React", nameEn: "Next.js & React", level: "Komponen antarmuka, routing, dan state", levelEn: "UI components, routing, and state", iconType: "code" },
+      { name: "Figma UI/UX Design", nameEn: "Figma UI/UX Design", level: "Wireframing, desain antarmuka, dan alur UI", levelEn: "Wireframing, UI screens, and user flows", iconType: "figma" },
+      { name: "HTML, CSS & Responsif", nameEn: "HTML, CSS & Responsive UI", level: "Tata letak mobile hingga desktop", levelEn: "Mobile-to-desktop responsive layouts", iconType: "layers" },
+      { name: "Pemahaman Backend & DB", nameEn: "Backend & DB Comprehension", level: "Dasar Django REST API & PostgreSQL/MySQL", levelEn: "Basic Django REST API & PostgreSQL/MySQL", iconType: "wrench" },
+      { name: "Git & GitHub", nameEn: "Git & GitHub", level: "Commit history, branching, dan kolaborasi", levelEn: "Commit tracking, branching, and collaboration", iconType: "git" }
     ]
   },
   {
-    title: "Frontend & Rekayasa Web",
-    titleEn: "Frontend & Web Engineering",
-    description: "Pemahaman struktur kode, pelacakan error DevTools, dan alur data.",
-    descriptionEn: "Code structure understanding, DevTools error inspection, and data flows.",
+    title: "Dokumentasi & Analisis Sistem",
+    titleEn: "Technical Docs & System Design",
+    description: "Penyusunan alur sistem, UML, dokumentasi fitur/API, dan pengolahan dokumen terstruktur.",
+    descriptionEn: "System flow modeling, UML diagrams, API/feature documentation, and structured document work.",
     skills: [
-      { name: "Next.js & React", nameEn: "Next.js & React", level: "Struktur komponen, routing, dan state", levelEn: "Component architecture, routing, and state", iconType: "code" },
-      { name: "Chrome DevTools", nameEn: "Chrome DevTools", level: "Console error log & Network tab inspection", levelEn: "Console error logs & Network inspection", iconType: "cpu" },
-      { name: "PostgreSQL & Database", nameEn: "PostgreSQL & Databases", level: "Relasi tabel, query dasar, dan skema data", levelEn: "Table relations, basic queries, schema", iconType: "wrench" },
-      { name: "Django REST API", nameEn: "Django REST API", level: "Pemahaman route backend & payload API", levelEn: "Backend routes & API payload comprehension", iconType: "code" },
-      { name: "Git & Version Control", nameEn: "Git & Version Control", level: "Branching, pull request, dan commit tracking", levelEn: "Branching, PRs, and commit history", iconType: "git" }
+      { name: "Flowchart & UML", nameEn: "Flowchart & UML", level: "Use Case, Activity, & perancangan alur sistem", levelEn: "Use Case, Activity, & system flow design", iconType: "layers" },
+      { name: "Dokumentasi API & Sistem", nameEn: "API & System Documentation", level: "Bantu dokumentasi API & laporan proyek", levelEn: "Assisting API docs & project documentation", iconType: "chat" },
+      { name: "Analisis Kebutuhan", nameEn: "Requirements Analysis", level: "Diskusi klien dan pemetaan alur fitur", levelEn: "Client discussions & feature flow mapping", iconType: "target" },
+      { name: "Ms. Word & Ms. Excel", nameEn: "Ms. Word & Ms. Excel", level: "Penyusunan dokumen & olah data terstruktur", levelEn: "Structured document & spreadsheet work", iconType: "check" },
+      { name: "Ketelitian & Administrasi", nameEn: "Detail & Administration", level: "Disiplin pencatatan dan keterbacaan info", levelEn: "Organized record-keeping and clarity", iconType: "clock" }
     ]
   },
   {
-    title: "UI/UX & Disiplin Kerja",
-    titleEn: "UI/UX & Work Rigor",
-    description: "Empati kebutuhan pengguna, ketelitian administrasi, dan koordinasi kerja tim.",
-    descriptionEn: "User empathy, administrative precision, and collaborative team communication.",
+    title: "Pengujian & Tools Modern",
+    titleEn: "Quality Assurance & Tools",
+    description: "Pengujian fungsional manual, pencatatan bug, dasar automation, dan pemanfaatan AI.",
+    descriptionEn: "Manual functional testing, bug logging, basic automation, and AI-assisted workflows.",
     skills: [
-      { name: "Figma UI/UX Design", nameEn: "Figma UI/UX Design", level: "Wireframing, design system, dan prototipe", levelEn: "Wireframing, design systems, and prototypes", iconType: "figma" },
-      { name: "Ketelitian Detail (Detail-Oriented)", nameEn: "Detail-Oriented Precision", level: "Pemeriksaan input data dan alur sistem", levelEn: "System data flow & input field validation", iconType: "target" },
-      { name: "Evaluasi Kegunaan (Usability)", nameEn: "Usability Evaluation", level: "Pemeriksaan kemudahan navigasi pengguna", levelEn: "User navigation & accessibility checks", iconType: "eye" },
-      { name: "Komunikasi Kerja Tim", nameEn: "Team Communication", level: "Penyelarasan laporan progres dan temuan issue", levelEn: "Bug alignment and cross-functional sync", iconType: "chat" },
-      { name: "Manajemen Waktu", nameEn: "Time Management", level: "Kedisiplinan tenggat waktu dan prioritas kerja", levelEn: "Deadline discipline & sprint priority", iconType: "clock" }
+      { name: "Manual Functional Testing", nameEn: "Manual Functional Testing", level: "Pengujian alur form dan fungsi web/mobile", levelEn: "Testing form flows and web/mobile features", iconType: "check" },
+      { name: "Dokumentasi Bug", nameEn: "Bug Documentation", level: "Pencatatan temuan isu untuk tim developer", levelEn: "Logging clear defect findings for devs", iconType: "target" },
+      { name: "Basic Automation Testing", nameEn: "Basic Automation Testing", level: "Fundamental SQA & pengenalan automation", levelEn: "SQA fundamentals & intro to automation", iconType: "shield" },
+      { name: "Postman & DevTools (Dasar)", nameEn: "Postman & DevTools (Basic)", level: "Bantu cek endpoint & inspeksi error browser", levelEn: "Basic endpoint checks & console inspection", iconType: "eye" },
+      { name: "AI Tools (Claude AI)", nameEn: "AI Tools (Claude AI)", level: "Pemanfaatan AI agent untuk produktivitas", levelEn: "Using AI agents to support workflows", iconType: "cpu" }
     ]
   }
 ];
@@ -428,29 +412,29 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     period: "Juli 2025 - Desember 2025",
-    periodEn: "February 2024 - July 2024",
-    role: "Frontend Developer & API Testing Intern",
-    roleEn: "Frontend Developer & API Testing Intern",
+    periodEn: "July 2025 - December 2025",
+    role: "Frontend Developer Intern",
+    roleEn: "Frontend Developer Intern",
     organization: "CV. Indokoding Sukses Makmur",
-    location: "Yogyakarta",
-    locationEn: "Yogyakarta",
+    location: "Daerah Istimewa Yogyakarta",
+    locationEn: "Special Region of Yogyakarta",
     type: "Magang",
     typeEn: "Internship",
-    description: "Mengembangkan aplikasi web berbasis Next.js dan perancangan antarmuka Figma, sekaligus melakukan pengujian endpoint API dan dokumentasi temuan bug.",
-    descriptionEn: "Developed modern web applications with Next.js and designed UI interfaces in Figma, while executing API endpoint testing with Postman and logging bug reports.",
+    description: "Berperan sebagai Frontend Developer magang yang menangani riset referensi, diskusi klien, desain Figma, hingga implementasi kode antarmuka, serta turut membantu testing manual, pencatatan bug, dan dokumentasi API.",
+    descriptionEn: "Worked as a Frontend Developer Intern handling visual research, client discussions, Figma UI design, and frontend coding, while assisting with manual testing, bug logging, and API documentation.",
     achievements: [
-      "Melakukan pengujian API menggunakan Postman untuk memeriksa kesesuaian respons server dan kelengkapan payload data.",
-      "Mencatat dan mendokumentasikan temuan bug antarmuka maupun validasi form sebagai bahan evaluasi perbaikan tim developer.",
-      "Menerapkan rancangan Figma ke dalam komponen Next.js yang responsif dan terstruktur.",
-      "Menggunakan GitHub untuk kolaborasi kode dan berpartisipasi dalam standup rutin koordinasi proyek.",
-      "Memahami alur data backend Django dan database PostgreSQL untuk mempermudah identifikasi sumber kendala sistem."
+      "Mencari referensi desain dan berdiskusi dengan klien untuk memahami kebutuhan aplikasi sebelum perancangan.",
+      "Merancang antarmuka di Figma lalu mengimplementasikannya ke kode frontend web (Next.js) dan mobile.",
+      "Terbiasa menyusun serta membaca alur sistem menggunakan flowchart dan diagram UML dalam tim.",
+      "Membantu pengujian manual setelah implementasi backend, mencatat temuan bug, serta membantu penyusunan dokumentasi API pasca-pengujian.",
+      "Berkolaborasi menggunakan GitHub dalam pengelolaan kode dan koordinasi progres proyek."
     ],
     achievementsEn: [
-      "Executed API testing with Postman to verify server response status codes (200, 400, 500) and payload schema integrity.",
-      "Logged and documented UI bugs and form validation anomalies to accelerate developers' defect triage and fix verification.",
-      "Translated Figma prototypes into responsive, modular Next.js components with clean CSS.",
-      "Collaborated via Git and GitHub for version control and participated in daily team standup syncs.",
-      "Traced Django REST backend and PostgreSQL data models to pinpoint whether defects originated in UI or API layers."
+      "Researched design references and discussed requirements directly with client users prior to design.",
+      "Designed UI prototypes in Figma and implemented them into responsive web (Next.js) and mobile frontend code.",
+      "Used flowcharts and UML diagrams to map and align system workflows with the team.",
+      "Assisted with manual testing after backend integration, documented bug reports, and helped prepare post-testing API documentation.",
+      "Collaborated via GitHub for code version control and project progress syncs."
     ]
   },
   {
@@ -492,6 +476,16 @@ export const CERTIFICATES: Certificate[] = [
     image: "/certificates/yureka-word-excel.jpg"
   },
   {
+    id: "myskill-automation",
+    title: "Automation Testing",
+    titleEn: "Automation Testing",
+    issuer: "MySkill",
+    date: "25 November 2026",
+    dateEn: "November 25, 2026",
+    credentialId: "MS-20261125-kHLYTpjfuLLGn7RiXX7K",
+    image: "/certificates/myskill-automation.jpg"
+  },
+  {
     id: "myskill-sqa",
     title: "Basic QA Automation",
     titleEn: "Basic QA Automation",
@@ -500,5 +494,15 @@ export const CERTIFICATES: Certificate[] = [
     dateEn: "November 27, 2026",
     credentialId: "MS-20261127-oz7jMkLrbILIEhuWLnQj",
     image: "/certificates/myskill-sqa.jpg"
+  },
+  {
+    id: "myskill-ai-agent",
+    title: "AI Agent with Claude AI",
+    titleEn: "AI Agent with Claude AI",
+    issuer: "MySkill",
+    date: "28 November 2026",
+    dateEn: "November 28, 2026",
+    credentialId: "MS-20261128-fhu1XnqoyW28UjtQnJ1K",
+    image: "/certificates/myskill-ai-agent.jpg"
   }
 ];
