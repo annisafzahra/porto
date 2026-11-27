@@ -32,20 +32,11 @@ export default function Hero() {
                 }
               }}
             />
-            <div className="arch-badge-floating">
-              <span className="badge-indicator"></span>
-              <span>{t('Terbuka untuk Kerja • Software QA', 'Open to Work • Software QA')}</span>
-            </div>
           </div>
         </div>
 
         {/* Right Column: Clean Editorial Name & Role */}
         <div className="hero-content">
-          <div className="hero-eyebrow">
-            <span className="eyebrow-line"></span>
-            <span>{t('D3 TEKNIK INFORMATIKA • SOFTWARE TESTING & FRONTEND DEVELOPER', 'INFORMATICS DIPLOMA • SOFTWARE TESTING & FRONTEND DEVELOPER')}</span>
-          </div>
-
           <h1 className="hero-title" id="main-hero-title">
             ANNISA<br />
             <span className="title-secondary">FATHIMATUZ ZAHRA</span>
@@ -113,10 +104,11 @@ export default function Hero() {
 
         .hero-container {
           display: grid;
-          grid-template-columns: 0.85fr 1.15fr;
+          grid-template-columns: 300px minmax(0, 1fr);
           gap: 3.5rem;
           align-items: center;
           width: 100%;
+          max-width: 1000px;
           margin: auto auto;
         }
 
@@ -126,12 +118,13 @@ export default function Hero() {
           flex-direction: column;
           align-items: center;
           justify-content: center;
+          width: 100%;
         }
 
         .arch-photo-container {
           position: relative;
           width: 100%;
-          max-width: 295px;
+          max-width: 300px;
           aspect-ratio: 3 / 4;
           border-top-left-radius: 148px;
           border-top-right-radius: 148px;
@@ -168,66 +161,21 @@ export default function Hero() {
           display: block;
         }
 
-        .arch-badge-floating {
-          position: absolute;
-          bottom: 1rem;
-          left: 50%;
-          transform: translateX(-50%);
-          background: rgba(255, 255, 255, 0.95);
-          backdrop-filter: blur(8px);
-          border: 1px solid rgba(140, 115, 93, 0.25);
-          padding: 0.42rem 0.9rem;
-          border-radius: var(--radius-full);
-          display: flex;
-          align-items: center;
-          gap: 0.48rem;
-          font-size: 0.76rem;
-          font-weight: 600;
-          color: var(--text-primary);
-          white-space: nowrap;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-        }
-
-        .badge-indicator {
-          width: 7px;
-          height: 7px;
-          border-radius: 50%;
-          background: var(--accent-sage);
-          box-shadow: 0 0 0 3px rgba(79, 107, 95, 0.25);
-        }
-
         /* Hero Content Column */
         .hero-content {
           display: flex;
           flex-direction: column;
-        }
-
-        .hero-eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.65rem;
-          font-size: 0.78rem;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: var(--accent-taupe-dark);
-          margin-bottom: 0.95rem;
-        }
-
-        .eyebrow-line {
-          width: 28px;
-          height: 2px;
-          background: var(--accent-taupe);
-          border-radius: 2px;
+          justify-content: center;
         }
 
         .hero-title {
-          font-size: clamp(2.6rem, 5.2vw, 4rem);
+          font-size: clamp(2.6rem, 5vw, 3.9rem);
           font-weight: 800;
-          line-height: 1.06;
+          line-height: 1.08;
           letter-spacing: -0.035em;
           color: var(--text-primary);
-          margin-bottom: 0.85rem;
+          margin-top: 0;
+          margin-bottom: 1.15rem;
         }
 
         .title-secondary {
@@ -240,7 +188,7 @@ export default function Hero() {
           display: inline-flex;
           align-items: center;
           gap: 0.85rem;
-          margin: 0.4rem 0 2.25rem;
+          margin: 0 0 1.85rem;
           padding: 0.75rem 1.25rem;
           background: rgba(138, 110, 84, 0.1);
           border: 1.5px solid rgba(138, 110, 84, 0.25);
@@ -277,7 +225,7 @@ export default function Hero() {
         .btn-outline {
           background: transparent;
           color: var(--text-secondary);
-          border: 1px solid var(--border-medium);
+          border: 1px solid var(--border-hover);
           padding: 0.65rem 1.15rem;
           border-radius: var(--radius-full);
           font-size: 0.85rem;
@@ -307,8 +255,12 @@ export default function Hero() {
           .hero-container {
             grid-template-columns: 1fr;
             text-align: center;
-            gap: 2.25rem;
+            gap: 2rem;
             margin: 0 auto;
+          }
+
+          .arch-photo-container {
+            max-width: 250px;
           }
 
           .hero-image-wrapper {
