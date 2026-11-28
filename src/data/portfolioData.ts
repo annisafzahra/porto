@@ -107,7 +107,7 @@ export const PERSONAL_INFO = {
     highlightEn: "Cultivated administrative rigor, operational discipline, team collaboration, and a user-centric mindset."
   },
   location: "Indramayu, Jawa Barat",
-  locationEn: "Indramayu & Cirebon, West Java",
+  locationEn: "Indramayu, West Java",
   availability: "Terbuka untuk posisi Frontend Developer / IT Technical Writer / Junior QA (Full-Time / Remote / On-Site)",
   availabilityEn: "Open for Frontend Developer / IT Technical Writer / Junior QA positions (Full-Time / Remote / On-Site)",
   email: "annisafzahra1117@gmail.com",
