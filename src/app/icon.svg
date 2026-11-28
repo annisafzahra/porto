@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="azBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9e8267" />
+      <stop offset="55%" stop-color="#8a6e54" />
+      <stop offset="100%" stop-color="#6b523c" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#azBg)" stroke="#e6dfd4" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Letter A -->
+  <path d="M12.5 44 L20.5 20 L28.5 44" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M15.2 36.5 H25.8" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+
+  <!-- Letter Z -->
+  <path d="M36.5 20 H51.5 L36.5 44 H51.5" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

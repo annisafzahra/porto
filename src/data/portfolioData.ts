@@ -440,7 +440,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     period: "Januari 2021 - Maret 2021",
     periodEn: "January 2021 - March 2021",
-    role: "Recepsionis",
+    role: "Receptionist",
     roleEn: "Receptionist",
     organization: "Vinotel Cirebon",
     location: "Cirebon, Jawa Barat",
