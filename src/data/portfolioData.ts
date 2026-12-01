@@ -80,8 +80,8 @@ export const PERSONAL_INFO = {
   name: "Annisa Fathimatuz Zahra",
   nickname: "Annisa",
   title: "Informatics Graduate • Frontend Developer",
-  subTitle: "Lulusan D3 Teknik Informatika Polindra (IPK 3,94/4,00) dengan pengalaman magang Frontend Developer serta ketertarikan pada IT Technical Writing dan Software QA.",
-  subTitleEn: "Informatics Engineering Graduate from Polindra (GPA 3.94/4.00) with Frontend Developer internship experience and strong interest in IT Technical Writing and Software QA.",
+  subTitle: "Lulusan D3 Teknik Informatika Polindra (IPK 3,94/4,00) dengan pengalaman magang Frontend Developer serta ketertarikan pada IT Technical Writer dan Software QA.",
+  subTitleEn: "Informatics Engineering Graduate from Polindra (GPA 3.94/4.00) with Frontend Developer internship experience and strong interest in IT Technical Writer and Software QA.",
   headline: "Informatics Graduate | Frontend Developer, Technical Documentation & QA",
   education: {
     degree: "Diploma III (A.Md.Kom)",
