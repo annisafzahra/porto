@@ -38,7 +38,7 @@ export default function AboutMe() {
                   <div className="statement-divider"></div>
 
                   <p className="statement-id">
-                    Alongside frontend development, I am actively building my path toward <strong>IT Technical Writing</strong> and <strong>Software Quality Assurance (QA)</strong>—supported by experience helping with <strong>API documentation</strong>, manual testing &amp; bug logging during my internship, structured document processing, and foundational training in QA &amp; Automation Testing.
+                    Alongside frontend development, I am actively building my path toward <strong>IT Technical Writer</strong> and <strong>Software Quality Assurance (QA)</strong>—supported by experience helping with <strong>API documentation</strong>, manual testing &amp; bug logging during my internship, structured document processing, and foundational training in QA &amp; Automation Testing.
                   </p>
                 </>
               ) : (
@@ -52,7 +52,7 @@ export default function AboutMe() {
                   <div className="statement-divider"></div>
 
                   <p className="statement-id">
-                    Selain pengembangan frontend, saya juga memfokuskan ketertarikan pada bidang <strong>IT Technical Writing</strong> dan <strong>Software Quality Assurance (QA)</strong>—berbekal pengalaman membantu penyusunan <strong>dokumentasi API</strong> pasca-pengujian, pengujian manual &amp; pencatatan bug saat magang, serta pelatihan pengolahan dokumen, QA, dan dasar automation testing.
+                    Selain pengembangan frontend, saya juga memfokuskan ketertarikan pada bidang <strong>IT Technical Writer</strong> dan <strong>Software Quality Assurance (QA)</strong>—berbekal pengalaman membantu penyusunan <strong>dokumentasi API</strong> pasca-pengujian, pengujian manual &amp; pencatatan bug saat magang, serta pelatihan pengolahan dokumen, QA, dan dasar automation testing.
                   </p>
                 </>
               )}
